@@ -1,0 +1,294 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>25 random concepts · refined</title>
+<link rel="icon" href="data:,">
+<style>
+body{margin:0;background:#fff;color:#0b0d10;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif}
+.w{max-width:1320px;margin:0 auto;padding:44px 22px 70px}
+h1{font:600 30px/1.2 "Iowan Old Style",Palatino,Georgia,serif;margin:0 0 8px}
+p.sub{color:#5f6771;margin:0 0 12px;font-size:18px}
+p.head{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin:22px 0 6px;
+  font:11px ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#8a929c}
+p.head span{text-align:center}
+article{border:1px solid #e4e7ea;border-radius:14px;overflow:hidden;margin:0 0 22px}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:#e9ebee}
+figure{margin:0;position:relative;background:#fff;padding:8px 8px 6px;border-radius:8px}
+img{width:100%;aspect-ratio:1/1;object-fit:contain;display:block;border-radius:4px;background:#f7f8f9}
+figcaption{display:flex;justify-content:space-between;gap:6px;margin-top:7px;
+  font:10px ui-monospace,monospace;color:#5f6771;white-space:nowrap}
+figcaption::after{content:"384 × 384 px";color:#8a929c}
+.row figure:nth-child(3) figcaption::after,
+.row figure:nth-child(4) figcaption::after{content:"512 × 512 px"}
+article p{display:flex;justify-content:space-between;gap:18px;margin:0;padding:9px 12px;
+  font:12.5px ui-monospace,monospace;color:#5f6771;flex-wrap:wrap}
+article b{color:#0b0d10}
+a{color:#2b6cb0}
+@media(max-width:700px){
+  .w{padding:28px 14px 50px}
+  p.head{display:none}
+  .row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  figcaption{font-size:9px;flex-wrap:wrap;white-space:normal}
+}
+</style></head><body><div class="w">
+<h1>25 random concepts — refined</h1>
+<p class="sub">Random seed 20261129, drawn before any render was inspected. Column 3 is the shipped
+latent-init render (Qwen-Image-2.1, 4-step Lightning, 512 px, σ = 0.75); column 4 is the same render
+put through Qwen-Image-Edit-2511 at 1024 px, 20 steps, cfg 4.0. Back to the
+<a href="index.html">project page</a>.</p>
+<p class="sub">Means over these 25: σ=0.75 &nbsp; CLIP 0.735 · DINO 0.417 ·
+L→low 0.71 &nbsp;&nbsp;→&nbsp;&nbsp; refine &nbsp; CLIP 0.746 ·
+DINO 0.421 · L→low 0.68. The refine pass is a detail pass: it
+fixes grain and exposure and keeps the object the render chose.</p>
+<p class="head"><span>photograph</span><span>brain signal</span><span>σ = 0.75</span><span>refine</span></p>
+<article>
+  <div class="row">
+    <figure><img src="latest25/035_gt.jpg"><figcaption>photograph</figcaption></figure>
+    <figure><img src="latest25/035_low.jpg"><figcaption>brain signal</figcaption></figure>
+    <figure><img src="latest25/035_ours.jpg"><figcaption>σ = 0.75</figcaption></figure>
+    <figure><img src="latest25/035_refine.jpg"><figcaption>refine</figcaption></figure>
+  </div>
+  <p><b>#35</b><span>σ=0.75 &nbsp; CLIP 0.730 · DINO 0.424 ·
+  L→low 0.98 &nbsp;&nbsp;→&nbsp;&nbsp; refine &nbsp; CLIP 0.739 ·
+  DINO 0.375 · L→low 0.98</span></p>
+</article><article>
+  <div class="row">
+    <figure><img src="latest25/075_gt.jpg"><figcaption>photograph</figcaption></figure>
+    <figure><img src="latest25/075_low.jpg"><figcaption>brain signal</figcaption></figure>
+    <figure><img src="latest25/075_ours.jpg"><figcaption>σ = 0.75</figcaption></figure>
+    <figure><img src="latest25/075_refine.jpg"><figcaption>refine</figcaption></figure>
+  </div>
+  <p><b>#75</b><span>σ=0.75 &nbsp; CLIP 0.601 · DINO 0.330 ·
+  L→low 0.91 &nbsp;&nbsp;→&nbsp;&nbsp; refine &nbsp; CLIP 0.655 ·
+  DINO 0.379 · L→low 0.91</span></p>
+</article><article>
+  <div class="row">
+    <figure><img src="latest25/145_gt.jpg"><figcaption>photograph</figcaption></figure>
+    <figure><img src="latest25/145_low.jpg"><figcaption>brain signal</figcaption></figure>
+    <figure><img src="latest25/145_ours.jpg"><figcaption>σ = 0.75</figcaption></figure>
+    <figure><img src="latest25/145_refine.jpg"><figcaption>refine</figcaption></figure>
+  </div>
+  <p><b>#145</b><span>σ=0.75 &nbsp; CLIP 0.618 · DINO 0.156 ·
+  L→low 0.39 &nbsp;&nbsp;→&nbsp;&nbsp; refine &nbsp; CLIP 0.685 ·
+  DINO 0.259 · L→low 0.35</span></p>
+</article><article>
+  <div class="row">
+    <figure><img src="latest25/193_gt.jpg"><figcaption>photograph</figcaption></figure>
+    <figure><img src="latest25/193_low.jpg"><figcaption>brain signal</figcaption></figure>
+    <figure><img src="latest25/193_ours.jpg"><figcaption>σ = 0.75</figcaption></figure>
+    <figure><img src="latest25/193_refine.jpg"><figcaption>refine</figcaption></figure>
+  </div>
+  <p><b>#193</b><span>σ=0.75 &nbsp; CLIP 0.736 · DINO 0.459 ·
+  L→low 0.99 &nbsp;&nbsp;→&nbsp;&nbsp; refine &nbsp; CLIP 0.707 ·
+  DINO 0.460 · L→low 0.98</span></p>
+</article><article>
+  <div class="row">
+    <figure><img src="latest25/200_gt.jpg"><figcaption>photograph</figcaption></figure>
+    <figure><img src="latest25/200_low.jpg"><figcaption>brain signal</figcaption></figure>
+    <figure><img src="latest25/200_ours.jpg"><figcaption>σ = 0.75</figcaption></figure>
+    <figure><img src="latest25/200_refine.jpg"><figcaption>refine</figcaption></figure>
+  </div>
+  <p><b>#200</b><span>σ=0.75 &nbsp; CLIP 0.732 · DINO 0.312 ·
+  L→low 0.95 &nbsp;&nbsp;→&nbsp;&nbsp; refine &nbsp; CLIP 0.716 ·
+  DINO 0.268 · L→low 0.96</span></p>
+</article><article>
+  <div class="row">
+    <figure><img src="latest25/207_gt.jpg"><figcaption>photograph</figcaption></figure>
+    <figure><img src="latest25/207_low.jpg"><figcaption>brain signal</figcaption></figure>
+    <figure><img src="latest25/207_ours.jpg"><figcaption>σ = 0.75</figcaption></figure>
+    <figure><img src="latest25/207_refine.jpg"><figcaption>refine</figcaption></figure>
+  </div>
+  <p><b>#207</b><span>σ=0.75 &nbsp; CLIP 0.717 · DINO 0.228 ·
+  L→low 0.98 &nbsp;&nbsp;→&nbsp;&nbsp; refine &nbsp; CLIP 0.688 ·
+  DINO 0.217 · L→low 0.98</span></p>
+</article><article>
+  <div class="row">
+    <figure><img src="latest25/220_gt.jpg"><figcaption>photograph</figcaption></figure>
+    <figure><img src="latest25/220_low.jpg"><figcaption>brain signal</figcaption></figure>
+    <figure><img src="latest25/220_ours.jpg"><figcaption>σ = 0.75</figcaption></figure>
+    <figure><img src="latest25/220_refine.jpg"><figcaption>refine</figcaption></figure>
+  </div>
+  <p><b>#220</b><span>σ=0.75 &nbsp; CLIP 0.622 · DINO 0.445 ·
+  L→low 0.91 &nbsp;&nbsp;→&nbsp;&nbsp; refine &nbsp; CLIP 0.599 ·
+  DINO 0.514 · L→low 0.96</span></p>
+</article><article>
+  <div class="row">
+    <figure><img src="latest25/248_gt.jpg"><figcaption>photograph</figcaption></figure>
+    <figure><img src="latest25/248_low.jpg"><figcaption>brain signal</figcaption></figure>
+    <figure><img src="latest25/248_ours.jpg"><figcaption>σ = 0.75</figcaption></figure>
+    <figure><img src="latest25/248_refine.jpg"><figcaption>refine</figcaption></figure>
+  </div>
+  <p><b>#248</b><span>σ=0.75 &nbsp; CLIP 0.754 · DINO 0.816 ·
+  L→low 0.84 &nbsp;&nbsp;→&nbsp;&nbsp; refine &nbsp; CLIP 0.771 ·
+  DINO 0.857 · L→low 0.68</span></p>
+</article><article>
+  <div class="row">
+    <figure><img src="latest25/325_gt.jpg"><figcaption>photograph</figcaption></figure>
+    <figure><img src="latest25/325_low.jpg"><figcaption>brain signal</figcaption></figure>
+    <figure><img src="latest25/325_ours.jpg"><figcaption>σ = 0.75</figcaption></figure>
+    <figure><img src="latest25/325_refine.jpg"><figcaption>refine</figcaption></figure>
+  </div>
+  <p><b>#325</b><span>σ=0.75 &nbsp; CLIP 0.512 · DINO 0.188 ·
+  L→low 0.93 &nbsp;&nbsp;→&nbsp;&nbsp; refine &nbsp; CLIP 0.450 ·
+  DINO 0.267 · L→low 0.87</span></p>
+</article><article>
+  <div class="row">
+    <figure><img src="latest25/369_gt.jpg"><figcaption>photograph</figcaption></figure>
+    <figure><img src="latest25/369_low.jpg"><figcaption>brain signal</figcaption></figure>
+    <figure><img src="latest25/369_ours.jpg"><figcaption>σ = 0.75</figcaption></figure>
+    <figure><img src="latest25/369_refine.jpg"><figcaption>refine</figcaption></figure>
+  </div>
+  <p><b>#369</b><span>σ=0.75 &nbsp; CLIP 0.670 · DINO 0.078 ·
+  L→low 0.86 &nbsp;&nbsp;→&nbsp;&nbsp; refine &nbsp; CLIP 0.693 ·
+  DINO 0.086 · L→low 0.86</span></p>
+</article><article>
+  <div class="row">
+    <figure><img src="latest25/421_gt.jpg"><figcaption>photograph</figcaption></figure>
+    <figure><img src="latest25/421_low.jpg"><figcaption>brain signal</figcaption></figure>
+    <figure><img src="latest25/421_ours.jpg"><figcaption>σ = 0.75</figcaption></figure>
+    <figure><img src="latest25/421_refine.jpg"><figcaption>refine</figcaption></figure>
+  </div>
+  <p><b>#421</b><span>σ=0.75 &nbsp; CLIP 0.775 · DINO 0.250 ·
+  L→low 0.94 &nbsp;&nbsp;→&nbsp;&nbsp; refine &nbsp; CLIP 0.776 ·
+  DINO 0.214 · L→low 0.94</span></p>
+</article><article>
+  <div class="row">
+    <figure><img src="latest25/477_gt.jpg"><figcaption>photograph</figcaption></figure>
+    <figure><img src="latest25/477_low.jpg"><figcaption>brain signal</figcaption></figure>
+    <figure><img src="latest25/477_ours.jpg"><figcaption>σ = 0.75</figcaption></figure>
+    <figure><img src="latest25/477_refine.jpg"><figcaption>refine</figcaption></figure>
+  </div>
+  <p><b>#477</b><span>σ=0.75 &nbsp; CLIP 0.801 · DINO 0.720 ·
+  L→low 0.64 &nbsp;&nbsp;→&nbsp;&nbsp; refine &nbsp; CLIP 0.738 ·
+  DINO 0.486 · L→low 0.69</span></p>
+</article><article>
+  <div class="row">
+    <figure><img src="latest25/500_gt.jpg"><figcaption>photograph</figcaption></figure>
+    <figure><img src="latest25/500_low.jpg"><figcaption>brain signal</figcaption></figure>
+    <figure><img src="latest25/500_ours.jpg"><figcaption>σ = 0.75</figcaption></figure>
+    <figure><img src="latest25/500_refine.jpg"><figcaption>refine</figcaption></figure>
+  </div>
+  <p><b>#500</b><span>σ=0.75 &nbsp; CLIP 0.812 · DINO 0.643 ·
+  L→low 0.90 &nbsp;&nbsp;→&nbsp;&nbsp; refine &nbsp; CLIP 0.861 ·
+  DINO 0.675 · L→low 0.90</span></p>
+</article><article>
+  <div class="row">
+    <figure><img src="latest25/503_gt.jpg"><figcaption>photograph</figcaption></figure>
+    <figure><img src="latest25/503_low.jpg"><figcaption>brain signal</figcaption></figure>
+    <figure><img src="latest25/503_ours.jpg"><figcaption>σ = 0.75</figcaption></figure>
+    <figure><img src="latest25/503_refine.jpg"><figcaption>refine</figcaption></figure>
+  </div>
+  <p><b>#503</b><span>σ=0.75 &nbsp; CLIP 0.866 · DINO 0.694 ·
+  L→low 0.18 &nbsp;&nbsp;→&nbsp;&nbsp; refine &nbsp; CLIP 0.895 ·
+  DINO 0.652 · L→low 0.10</span></p>
+</article><article>
+  <div class="row">
+    <figure><img src="latest25/562_gt.jpg"><figcaption>photograph</figcaption></figure>
+    <figure><img src="latest25/562_low.jpg"><figcaption>brain signal</figcaption></figure>
+    <figure><img src="latest25/562_ours.jpg"><figcaption>σ = 0.75</figcaption></figure>
+    <figure><img src="latest25/562_refine.jpg"><figcaption>refine</figcaption></figure>
+  </div>
+  <p><b>#562</b><span>σ=0.75 &nbsp; CLIP 0.869 · DINO 0.685 ·
+  L→low 0.48 &nbsp;&nbsp;→&nbsp;&nbsp; refine &nbsp; CLIP 0.872 ·
+  DINO 0.701 · L→low 0.38</span></p>
+</article><article>
+  <div class="row">
+    <figure><img src="latest25/638_gt.jpg"><figcaption>photograph</figcaption></figure>
+    <figure><img src="latest25/638_low.jpg"><figcaption>brain signal</figcaption></figure>
+    <figure><img src="latest25/638_ours.jpg"><figcaption>σ = 0.75</figcaption></figure>
+    <figure><img src="latest25/638_refine.jpg"><figcaption>refine</figcaption></figure>
+  </div>
+  <p><b>#638</b><span>σ=0.75 &nbsp; CLIP 0.703 · DINO 0.010 ·
+  L→low 0.97 &nbsp;&nbsp;→&nbsp;&nbsp; refine &nbsp; CLIP 0.674 ·
+  DINO 0.019 · L→low 0.97</span></p>
+</article><article>
+  <div class="row">
+    <figure><img src="latest25/667_gt.jpg"><figcaption>photograph</figcaption></figure>
+    <figure><img src="latest25/667_low.jpg"><figcaption>brain signal</figcaption></figure>
+    <figure><img src="latest25/667_ours.jpg"><figcaption>σ = 0.75</figcaption></figure>
+    <figure><img src="latest25/667_refine.jpg"><figcaption>refine</figcaption></figure>
+  </div>
+  <p><b>#667</b><span>σ=0.75 &nbsp; CLIP 0.828 · DINO 0.505 ·
+  L→low 0.14 &nbsp;&nbsp;→&nbsp;&nbsp; refine &nbsp; CLIP 0.827 ·
+  DINO 0.498 · L→low 0.17</span></p>
+</article><article>
+  <div class="row">
+    <figure><img src="latest25/692_gt.jpg"><figcaption>photograph</figcaption></figure>
+    <figure><img src="latest25/692_low.jpg"><figcaption>brain signal</figcaption></figure>
+    <figure><img src="latest25/692_ours.jpg"><figcaption>σ = 0.75</figcaption></figure>
+    <figure><img src="latest25/692_refine.jpg"><figcaption>refine</figcaption></figure>
+  </div>
+  <p><b>#692</b><span>σ=0.75 &nbsp; CLIP 0.750 · DINO 0.599 ·
+  L→low 0.99 &nbsp;&nbsp;→&nbsp;&nbsp; refine &nbsp; CLIP 0.716 ·
+  DINO 0.693 · L→low 0.99</span></p>
+</article><article>
+  <div class="row">
+    <figure><img src="latest25/704_gt.jpg"><figcaption>photograph</figcaption></figure>
+    <figure><img src="latest25/704_low.jpg"><figcaption>brain signal</figcaption></figure>
+    <figure><img src="latest25/704_ours.jpg"><figcaption>σ = 0.75</figcaption></figure>
+    <figure><img src="latest25/704_refine.jpg"><figcaption>refine</figcaption></figure>
+  </div>
+  <p><b>#704</b><span>σ=0.75 &nbsp; CLIP 0.626 · DINO 0.021 ·
+  L→low -0.24 &nbsp;&nbsp;→&nbsp;&nbsp; refine &nbsp; CLIP 0.703 ·
+  DINO 0.018 · L→low -0.39</span></p>
+</article><article>
+  <div class="row">
+    <figure><img src="latest25/717_gt.jpg"><figcaption>photograph</figcaption></figure>
+    <figure><img src="latest25/717_low.jpg"><figcaption>brain signal</figcaption></figure>
+    <figure><img src="latest25/717_ours.jpg"><figcaption>σ = 0.75</figcaption></figure>
+    <figure><img src="latest25/717_refine.jpg"><figcaption>refine</figcaption></figure>
+  </div>
+  <p><b>#717</b><span>σ=0.75 &nbsp; CLIP 0.817 · DINO 0.374 ·
+  L→low 0.34 &nbsp;&nbsp;→&nbsp;&nbsp; refine &nbsp; CLIP 0.840 ·
+  DINO 0.254 · L→low 0.11</span></p>
+</article><article>
+  <div class="row">
+    <figure><img src="latest25/777_gt.jpg"><figcaption>photograph</figcaption></figure>
+    <figure><img src="latest25/777_low.jpg"><figcaption>brain signal</figcaption></figure>
+    <figure><img src="latest25/777_ours.jpg"><figcaption>σ = 0.75</figcaption></figure>
+    <figure><img src="latest25/777_refine.jpg"><figcaption>refine</figcaption></figure>
+  </div>
+  <p><b>#777</b><span>σ=0.75 &nbsp; CLIP 0.848 · DINO 0.642 ·
+  L→low 0.26 &nbsp;&nbsp;→&nbsp;&nbsp; refine &nbsp; CLIP 0.895 ·
+  DINO 0.682 · L→low 0.26</span></p>
+</article><article>
+  <div class="row">
+    <figure><img src="latest25/786_gt.jpg"><figcaption>photograph</figcaption></figure>
+    <figure><img src="latest25/786_low.jpg"><figcaption>brain signal</figcaption></figure>
+    <figure><img src="latest25/786_ours.jpg"><figcaption>σ = 0.75</figcaption></figure>
+    <figure><img src="latest25/786_refine.jpg"><figcaption>refine</figcaption></figure>
+  </div>
+  <p><b>#786</b><span>σ=0.75 &nbsp; CLIP 0.797 · DINO 0.706 ·
+  L→low 0.88 &nbsp;&nbsp;→&nbsp;&nbsp; refine &nbsp; CLIP 0.815 ·
+  DINO 0.728 · L→low 0.82</span></p>
+</article><article>
+  <div class="row">
+    <figure><img src="latest25/819_gt.jpg"><figcaption>photograph</figcaption></figure>
+    <figure><img src="latest25/819_low.jpg"><figcaption>brain signal</figcaption></figure>
+    <figure><img src="latest25/819_ours.jpg"><figcaption>σ = 0.75</figcaption></figure>
+    <figure><img src="latest25/819_refine.jpg"><figcaption>refine</figcaption></figure>
+  </div>
+  <p><b>#819</b><span>σ=0.75 &nbsp; CLIP 0.735 · DINO 0.387 ·
+  L→low 0.75 &nbsp;&nbsp;→&nbsp;&nbsp; refine &nbsp; CLIP 0.813 ·
+  DINO 0.383 · L→low 0.58</span></p>
+</article><article>
+  <div class="row">
+    <figure><img src="latest25/863_gt.jpg"><figcaption>photograph</figcaption></figure>
+    <figure><img src="latest25/863_low.jpg"><figcaption>brain signal</figcaption></figure>
+    <figure><img src="latest25/863_ours.jpg"><figcaption>σ = 0.75</figcaption></figure>
+    <figure><img src="latest25/863_refine.jpg"><figcaption>refine</figcaption></figure>
+  </div>
+  <p><b>#863</b><span>σ=0.75 &nbsp; CLIP 0.808 · DINO 0.571 ·
+  L→low 0.99 &nbsp;&nbsp;→&nbsp;&nbsp; refine &nbsp; CLIP 0.806 ·
+  DINO 0.654 · L→low 0.98</span></p>
+</article><article>
+  <div class="row">
+    <figure><img src="latest25/872_gt.jpg"><figcaption>photograph</figcaption></figure>
+    <figure><img src="latest25/872_low.jpg"><figcaption>brain signal</figcaption></figure>
+    <figure><img src="latest25/872_ours.jpg"><figcaption>σ = 0.75</figcaption></figure>
+    <figure><img src="latest25/872_refine.jpg"><figcaption>refine</figcaption></figure>
+  </div>
+  <p><b>#872</b><span>σ=0.75 &nbsp; CLIP 0.657 · DINO 0.178 ·
+  L→low 0.91 &nbsp;&nbsp;→&nbsp;&nbsp; refine &nbsp; CLIP 0.728 ·
+  DINO 0.186 · L→low 0.86</span></p>
+</article>
+</div></body></html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voxel matrix — NeuroRefine</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<style>
+  .vx{max-width:1080px;margin:0 auto;padding:clamp(32px,5vw,72px) 24px 96px}
+  .vx h1{font:600 clamp(26px,3.4vw,40px)/1.15 var(--serif);margin:0 0 6px}
+  .vx .kicker{font:12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .vx p.lead{font-size:16.5px;color:#20262c;max-width:64ch;margin:14px 0 0}
+  .vx a.back{font:12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+  .vx a.back:hover{color:var(--ink)}
+
+  figure.fig{margin:38px 0 0;border:1px solid var(--line);border-radius:14px;background:#fff;
+    padding:22px 22px 16px}
+  figure.fig .head{display:flex;align-items:baseline;gap:10px;margin:0 0 14px}
+  figure.fig .head b{font:600 14px var(--sans)}
+  figure.fig .head span{font:12px/1.3 var(--mono);color:var(--dim)}
+
+  /* three orthogonal slices: canvas carries pixels only, every label is HTML/SVG outside it */
+  .slices{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;align-items:flex-start;
+    margin-top:26px}
+  .sl{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto}
+  .sl .yaxis{grid-row:1;grid-column:1;position:relative;width:46px}
+  .sl .plot{grid-row:1;grid-column:2;position:relative}
+  .sl canvas{display:block;image-rendering:pixelated}
+  .sl .xaxis{grid-row:2;grid-column:2;position:relative;height:40px}
+  .sl .ytitle{position:absolute;left:-6px;top:50%;transform:translate(-50%,-50%) rotate(-90deg);
+    font:11px/1 var(--mono);color:var(--dim);white-space:nowrap}
+  .sl .xtitle{position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+    font:11px/1 var(--mono);color:var(--dim);white-space:nowrap}
+  .sl .tag{position:absolute;left:0;top:-20px;font:600 11px/1 var(--mono);color:var(--ink)}
+  .tick{position:absolute;font:10px/1 var(--mono);color:var(--dim)}
+  .tick.x{transform:translateX(-50%);top:0}
+  .tick.y{transform:translateY(-50%);right:0}
+  .gridline{position:absolute;background:#eceff2}
+
+  /* colorbar: horizontal SVG below the slices, never painted into a canvas */
+  .cbarh{display:flex;justify-content:center;align-items:flex-start;gap:14px;
+    margin-top:20px;flex-wrap:wrap}
+  .cbarh svg{display:block}
+  .cbarh .unit{font:11px/1.45 var(--mono);color:var(--dim);max-width:150px;text-align:left}
+
+  /* 3-D block */
+  .cube{display:flex;gap:26px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+  .cube .canvasbox{position:relative;width:min(540px,100%);aspect-ratio:1/1;
+    border:1px solid #eef0f3;border-radius:12px;background:#fff;padding:8px}
+  .cube canvas{display:block;width:100%;height:100%;border-radius:6px}
+  .cube .sidenote{margin:0;font:11.5px/1.55 var(--mono);color:var(--dim);max-width:250px}
+  .cube .side{max-width:250px;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+  .cube .compass{margin:0}
+  .cube .compass svg{display:block}
+  .cube .compass figcaption{font:10.5px/1.45 var(--mono);color:var(--dim);margin-top:2px}
+  .cube .side dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0;
+    font:12px/1.5 var(--mono);color:var(--mid)}
+  .cube .side dt{color:var(--dim)}
+  .cube .side dd{margin:0;text-align:right}
+
+  figcaption.note{margin:16px 0 0;font:12.5px/1.6 var(--sans);color:var(--mid);max-width:78ch}
+  .prov{margin-top:34px;font:12px/1.7 var(--mono);color:var(--dim)}
+  .prov b{color:var(--ink);font-weight:600}
+  .warn{margin-top:18px;padding:12px 14px;border-left:3px solid #c2410c;background:#fff7f3;
+    font:12.5px/1.6 var(--sans);color:#7a3411;max-width:78ch}
+</style>
+</head>
+<body>
+<main class="vx">
+  <a class="back" href="index.html">← back to the project</a>
+  <p class="kicker" style="margin-top:22px">one input vector, two ways to read it</p>
+  <h1>The 39,548 numbers as a 3-D voxel matrix</h1>
+  <p class="lead">The decoder reads one z-scored response per fsaverage vertex. Here the same vector is
+  binned into a 26 × 26 × 26 matrix of ≈<span id="cellLead">8.3</span> mm cubes and shown as a volume: three orthogonal slices
+  through the centroid of the strongest bins, and a sparse, slowly turning block. The slices are pixels
+  only — every axis, tick, unit and colour is drawn outside them.</p>
+
+  <!-- ---------------------------------------------------------------- slices -->
+  <figure class="fig">
+    <div class="head"><b>(1/2) Three orthogonal slices through the strongest bins</b>
+      <span><b id="slicePx">234</b> × <b id="slicePx2">234</b> px canvas · one pixel = one
+      <span id="cellA">8.3</span> mm bin</span></div>
+
+    <div class="slices" id="slices">
+      <div class="sl" data-axis="axial">
+        <div class="yaxis"><span class="ytitle">y (mm)</span></div>
+        <div class="plot"><span class="tag">a · axial (x–y)</span><canvas></canvas></div>
+        <div class="xaxis"><span class="xtitle">x (mm)</span></div>
+      </div>
+      <div class="sl" data-axis="coronal">
+        <div class="yaxis"><span class="ytitle">z (mm)</span></div>
+        <div class="plot"><span class="tag">b · coronal (x–z)</span><canvas></canvas></div>
+        <div class="xaxis"><span class="xtitle">x (mm)</span></div>
+      </div>
+      <div class="sl" data-axis="sagittal">
+        <div class="yaxis"><span class="ytitle">z (mm)</span></div>
+        <div class="plot"><span class="tag">c · sagittal (y–z)</span><canvas></canvas></div>
+        <div class="xaxis"><span class="xtitle">y (mm)</span></div>
+      </div>
+    </div>
+    <div class="cbarh" id="cbar"></div>
+
+    <figcaption class="note">Colour is the per-bin mean of the z-scored response, clipped at the
+    99.5th percentile of each hemisphere (2.00 left, 1.82 right) — that is the unit on the bar, not
+    arbitrary brightness. Empty bins inside the bounding box are left pale grey; the brain occupies
+    only the bins that contain surface vertices.</figcaption>
+  </figure>
+
+  <!-- ---------------------------------------------------------------- block -->
+  <figure class="fig">
+    <div class="head"><b>(2/2) The full matrix as a sparse, turning block</b>
+      <span id="occHead">— of 17,576 bins are occupied</span></div>
+    <div class="cube">
+      <div class="canvasbox">
+        <canvas id="voxcube" data-max="760"></canvas>
+      </div>
+      <div class="side">
+        <dl>
+          <dt>canvas</dt><dd id="cubePx">—</dd>
+          <dt>grid</dt><dd>26 × 26 × 26</dd>
+          <dt>bin</dt><dd id="cellB">—</dd>
+          <dt>extent</dt><dd id="ext">—</dd>
+          <dt>drawn</dt><dd id="shownCubes">—</dd>
+          <dt>occupied</dt><dd id="occ">—</dd>
+          <dt>colour</dt><dd>z, 0 – 2.0</dd>
+          <dt>view</dt><dd>slow orbit · drag free</dd>
+        </dl>
+        <p class="sidenote">Only a sparse subset of the occupied bins is drawn — the strongest
+        responses plus an even spatial sample — so the shell stays legible instead of becoming a
+        solid block. The cubes breathe gently; every label lives outside the canvas.</p>
+      </div>
+    </div>
+    <figcaption class="note">The block is the same binned matrix, drawn as instanced cubes and
+    turning slowly around the vertical axis. No text is painted into the canvas: the grid size, bin
+    size, extent and colour scale are all in the margin beside it.</figcaption>
+  </figure>
+
+  <p class="prov">
+    <b>provenance</b> · concept 460 · subject 1 · vector <code>shared930_fmri_sub1.npy[460]</code>,
+    z-scored within the vector · fsaverage5 pial positions (lh 10,242 + rh 10,242 vertices, 39,548 after the analysis mask) · binning done in the browser from the same per-vertex arrays the cortical panel
+    uses (<code>data/vox.js</code>, <code>data/brain.js</code>) · no image was precomputed.
+  </p>
+  <p class="warn">The bins are not voxels of the original scan: this is a surface vector re-expressed
+  as a volume so that it can be read as a matrix. Two vertices can land in one bin, and the cortex is
+  a shell, so the block is hollow by construction — the slices show where the shell actually sits.</p>
+</main>
+
+<script>
+window.__b64 = function (s) {
+  const b = atob(s), u = new Uint8Array(b.length);
+  for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+  return u.buffer;
+};
+</script>
+<script src="vendor/three.min.js"></script>
+<script src="data/brain.js"></script>
+<script src="data/vox.js"></script>
+<script src="voxcube.js"></script>
+<script src="voxel.js"></script>
+</body>
+</html>

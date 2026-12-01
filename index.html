@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroRefine — reading a photograph out of fMRI</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="pipe.js"></script>
+</head>
+<body>
+
+<div id="prog"></div>
+
+<header class="hero">
+  <div class="glow a"></div><div class="glow b"></div>
+  <h1>NeuroRefine: Read image out of fMRI<br><em>Attribute-guided Reconstruction Of Viewed Images From Fmri</em></h1>
+  <p class="sub">Runqi. Xu, Vince D. Calhoun</p>
+  <p style="font-size:25px">Tri-institutional Center for Translational Research in Neuroimaging and Data Science (TReNDS)
+  <br>Georgia State University, Georgia Institute of Technology & Emory University</p>
+  <a class="hero-arxiv" href="https://arxiv.org/abs/2611.33309" target="_blank" rel="noopener">
+    <span>paper</span> arXiv 2611.33309 <i>↗</i></a>
+    <b style="margin-top:35px;font-size:45px">Abstract</b>
+    <p class="lead">
+    Diffusion models have advanced fMRI-based image reconstruction, yet the strongest existing pipeline still loses information at its generative stage. Its low-level branch captures the outline of the figure, but the subsequent diffusion model often mispaints colour, object identity and layout. We instead condition the refiner directly on the fMRI-derived low-level image, and we use a prompt retrieved from predicted CLIP embeddings to supply only the content that the low-level image lacks. A frozen image-editing model carries out the refinement. On shared NSD concepts, scored with the baseline's own metric code, the method produces markedly sharper images and is preferred by a learned human-preference model, while its semantic similarity matches the baseline. It trades some low-level spatial agreement for texture and semantic fidelity, and the low-level image acts as an explicit spatial prior rather than a lossless layout. The standard metric panel mixes low-level and semantic factors that partly disagree, and some of its measures are saturated or reward blurring, so we report these factors separately and quantify where they conflict. We further show that the content signal originates in visual cortex, with attribution concentrated in visual and dorsal attention networks, and that ablating the most salient cortical vertices degrades prediction more than ablating random ones. We also depicted the CLIP readout's weight distribution in visual cortex. Additionally, we analyzed significant failure causes, which points direction for future work.
+  </p>
+
+  <div class="triptych">
+    <figure class="plate rv">
+      <div class="mat"><img src="img/gt/c535.jpg" alt="the photograph"></div>
+      <figcaption><span>the photograph</span><em>640 × 640 px</em></figcaption>
+    </figure>
+    <figure class="plate rv d1">
+      <div class="mat"><img src="img/low/c535.jpg" alt="what the brain gives"></div>
+      <figcaption><span>what the brain gives</span><em>640 × 640 px</em></figcaption>
+    </figure>
+    <figure class="plate rv d2">
+      <div class="mat"><img src="img/render/c535.jpg" alt="what we render"></div>
+      <figcaption><span>what we render</span><em>640 × 640 px</em></figcaption>
+    </figure>
+  </div>
+</header>
+
+<section id="numbers" class="band">
+  <p class="lead">Three numbers, three different questions: does the layout follow the brain, does it
+  match the photograph, and how much content does it actually carry.</p>
+  <div class="nums">
+    <div class="rv"><b class="c1" data-to="84">0</b><span>% of the layout kept</span>
+      <em>the refined render keeps 84% of the brain-derived 4×4 brightness layout</em></div>
+    <div class="rv d1"><b class="c2" data-to="90">0</b><span>% of the geometry ceiling</span>
+      <em>0.565 against 0.629 — the score the real photograph itself gets on this instrument</em></div>
+    <div class="rv d2"><b class="c3" data-to="73">0</b><span>% content · 76% to beat</span>
+      <em>CLIP cosine on the same 930 concepts; Brain-IT's semantic arm is 75.85%</em></div>
+  </div>
+</section>
+
+<section id="pipe">
+  <div class="pin">
+    <div class="stage">
+      <div class="layers">
+        <div class="layer" id="voxwrap">
+          <div class="voxpair">
+            <figure>
+              <canvas id="vox3d"></canvas>
+              <figcaption><b>cortex</b> <span>10,242 vtx / hemi</span></figcaption>
+            </figure>
+            <figure>
+              <canvas id="voxcube" data-max="760"></canvas>
+              <figcaption><b>voxel matrix</b> <span>26 × 26 × 26 bins · <i data-voxcell>6.69</i> mm</span></figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="layer band"><canvas id="embflow" width="560" height="360"></canvas></div>
+        <img class="layer" src="img/pipe/2_low.png" alt="low-level image">
+        <img class="layer" src="img/pipe/4_render.png" alt="Qwen render">
+        <img class="layer" src="img/pipe/5_refine.png" alt="refined render">
+        <div class="layer pairgrid" id="pairgrid">
+          <div class="mat">
+            <div class="cmp" data-id="460" style="scale:2;--p: 46%;">
+            <img class="ours" src="img/render/c460.jpg" alt="" draggable="false">
+            <img class="gt" src="img/gt/c460.jpg" alt="" draggable="false">
+            <span class="divider"></span><span class="knob">⇄</span>
+            <input type="range" min="0" max="100" value="46" aria-label="compare GT and reconstruction">
+            </div></div>
+        </div>
+      </div>
+      <div class="pinfo" data-i="0">
+        <b>39,548 voxels</b><span>subject 1 · lh 19,004 + rh 20,544</span>
+        <span>one concept, averaged over its repeats</span>
+        <span class="dim">surface: fsaverage5 · matrix: 26 × 26 × 26 bins</span>
+      </div>
+      <div class="pinfo" data-i="1">
+        <b>768-d CLIP image embedding</b><span>one point in the CLIP image space (PCA 3D)</span>
+        <span>concept 460 highlighted · nearest neighbours linked</span>
+        <span class="dim">canvas: 560 × 360 px · 4,200 of 44,481 points</span>
+      </div>
+      <div class="pinfo" data-i="2">
+        <b>4 × 4 × 3 = 48 numbers</b><span>one brightness value per block, upsampled</span>
+        <span>→ 224 × 224 px, no detail</span>
+        <span class="dim">image: 640 × 640 px · one block ≈ 160 px</span>
+      </div>
+      <div class="pinfo" data-i="3">
+        <b>512 × 512 px</b><span>Qwen-Image-2.1 · σ = 0.75 · 3 Euler steps</span>
+        <span>1.0 s per image</span>
+        <span class="dim">image: 640 × 640 px · shown at native scale</span>
+      </div>
+      <div class="pinfo" data-i="4">
+        <b>1024 × 1024 px</b><span>Qwen-Image-Edit-2511 · 20 steps · cfg 4.0</span>
+        <span>40 s per image · detail only</span>
+        <span class="dim">image: 640 × 640 px · downsampled for the page</span>
+      </div>
+      <div class="pinfo" data-i="5">
+        <b>the photograph vs ours</b><span>GT: 224 × 224 px native · shown enlarged</span>
+        <span>ours: 1024 × 1024 px · 640 px page tile</span>
+        <span class="dim">four tiles · every label is in the margin</span>
+      </div>
+      <div class="pmeta"><b class="pcount">01</b><span>/ 06</span></div>
+    </div>
+      <div class="rail">
+        <span class="tick on"></span><span class="tick"></span><span class="tick"></span>
+        <span class="tick"></span><span class="tick"></span><span class="tick"></span>
+      </div>
+    <div class="words">
+      <div class="step" data-i="0">
+        <span class="num">01 — what the scanner gives us</span>
+        <h3>39,548 numbers.</h3>
+        <p>One concept, one subject, one averaged response across repetitions. This is the entire
+        input: BOLD values. No image, no caption, no hint of what the person was looking at.
+        Here they are on the cortical surface they came from, and beside it as a sparse,
+        slowly turning 3-D voxel matrix.
+        <a href="voxel.html"><b>The same vector as a full voxel-matrix page →</b></a></p>
+      </div>
+      <div class="step" data-i="1">
+        <span class="num">02 — the read-out</span>
+        <h3>768 numbers, and a sentence.</h3>
+        <p>Our decoders turn that vector into a CLIP embedding — the space a caption lives in. The
+        nearest caption in the pool becomes the prompt: <em>“a person surfs on a wave in the ocean
+        wearing a wetsuit.”</em> The subject is now named; the geometry is still to come.</p>
+      </div>
+      <div class="step" data-i="2">
+        <span class="num">03 — the layout</span>
+        <h3>A 4 × 4 grid of light.</h3>
+        <p>A second decoder predicts coarse brightness only: four by four blocks, one number each,
+        upsampled until it is an image. Pale, low-contrast, and already tilted like a breaking
+        wave. Every later stage inherits that geometry.</p>
+      </div>
+      <div class="step" data-i="3">
+        <span class="num">04 — the render</span>
+        <h3>The layout becomes a starting point.</h3>
+        <p>That image is encoded, noised to σ = 0.75, and handed to Qwen-Image-2.1. Three Euler
+        steps complete it in about a second. The composition is the brain’s; the objects come from
+        the prompt.</p>
+      </div>
+      <div class="step" data-i="4">
+        <span class="num">05 — the detail pass</span>
+        <h3>Then forty seconds of detail.</h3>
+        <p>Qwen-Image-Edit-2511 at 1024 px rebuilds grain, edges and exposure without moving the
+        object. On 930 concepts it buys +0.015 CLIP for one minute of work per image.</p>
+      </div>
+      <div class="step" data-i="5">
+        <span class="num">06 — the comparison</span>
+        <h3>The photograph it never saw.</h3>
+        <p>Slide the bar to see how the model decodes a photograph it was never shown to.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="head">
+    <h2><span class="k">930 concepts</span>Reconstruction results</h2>
+    <div class="toggle">
+      <button class="on" data-g="showcase">best 24</button>
+      <button data-g="control">random 12</button>
+      <button><a href="latest25.html">Full pipeline 25</a></button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="cap" id="cap"></p>
+</section>
+
+<section id="cortex">
+  <div class="head">
+    <h2><span class="k">decoder</span>Where the read-outs look</h2>
+    <div class="toggle" id="hemi">
+      <button class="on" data-mode="lateral">lateral</button>
+      <button data-mode="medial">medial</button>
+    </div>
+  </div>
+  <p class="lead">The decoder reads one strip of ventral and lateral visual cortex — 15% of each
+  hemisphere. Every vertex gets two numbers: how strongly it is read (red), and where its 768-d
+  CLIP read-out sits along PC1 of the CLIP image space (blue). PC1 separates indoor / man-made
+  rooms from outdoor animals / savanna; it explains 5.6% of CLIP variance, so it is one
+  interpretable direction, not the whole embedding.</p>
+
+  <div class="axis-flow">
+    <figure class="af-grid">
+      <canvas id="clipflow" width="260" height="180"></canvas>
+      <figcaption><b>1 · CLIP space (PCA 3D)</b><span>concept 460 highlighted; PC1 is one direction</span></figcaption>
+    </figure>
+    <div class="af-arrow">→ PC1 →</div>
+    <figure class="af-axis">
+      <div class="axisline"><span id="axisdot"></span></div>
+      <figcaption><b>2 · one signed number per vertex</b>
+        <span>− indoor / room &nbsp;·&nbsp; + outdoor / animal</span></figcaption>
+    </figure>
+    <div class="af-arrow">→ per vertex →</div>
+    <figure class="af-brain">
+      <svg viewBox="0 0 120 90" width="108" height="80" aria-hidden="true">
+        <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#b91c1c"/><stop offset=".5" stop-color="#f8fafc"/>
+          <stop offset="1" stop-color="#1e3a8a"/></linearGradient></defs>
+        <path d="M60 10 C30 6 12 24 14 46 C16 68 34 82 58 80 C60 88 66 90 70 84
+                 C92 86 108 72 106 50 C104 26 86 8 62 10 Z"
+              fill="url(#bg)" stroke="#d7dbe1" stroke-width="1.2"/>
+        <path d="M60 13 C58 34 59 57 61 80" stroke="#fff" stroke-width="2" fill="none" opacity=".55"/>
+      </svg>
+      <figcaption><b>3 · colour the cortex</b><span>red = intensity, blue = axis</span></figcaption>
+    </figure>
+  </div>
+  <p class="axisnote">The strip is one example vector (concept 460). PC1 is fit on 44,481 CLIP
+  image embeddings; each vertex's value is its linearised 768-d read-out projected onto that axis.</p>
+
+  <div class="stage">
+    <div class="stageart">
+      <canvas id="c3d"></canvas>
+      <figure class="lut2d">
+        <div class="lutplot">
+          <div class="luty-title">CLIP-768 axis → blue</div>
+          <div class="luty-ticks"><span>1.0</span><span>0.75</span><span>0.5</span><span>0.25</span><span>0</span></div>
+          <div class="lutwrap"><canvas id="mx2c" width="220" height="150"></canvas></div>
+          <div class="lutx-ticks"><span>0</span><span>0.25</span><span>0.5</span><span>0.75</span><span>1.0</span></div>
+          <div class="lutx-title">read-out intensity → red</div>
+        </div>
+        <figcaption>
+          <span class="lutends"><i>− indoor / room</i><i>+ outdoor / animal</i></span>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="stagefoot">
+      <div class="meta3d"><span id="c3dPx">—</span>
+        <span>fsaverage5 · 10,242 vertices / hemisphere</span></div>
+    </div>
+  </div>
+  <div class="pick">
+    <div class="toggle" id="cmode">
+      <button class="on" data-cmode="both">both</button>
+      <button data-cmode="red">intensity</button>
+      <button data-cmode="blue">CLIP axis</button>
+    </div>
+    <div class="toggle" id="vhead"></div>
+    <div class="toggle" id="vsubj"></div>
+  </div>
+  <p class="cap" id="vcap"></p>
+</section>
+
+<section class="band">
+  <details>
+    <summary>All numbers, and what this does not claim</summary>
+    <div class="tbl" id="tbl"></div>
+    <ul class="caveat" id="caveat"></ul>
+  </details>
+</section>
+
+<footer><span>NeuroRefine · by @manni<a href="https://arxiv.org/abs/2611.33309" target="_blank" rel="noopener">arXiv:2611.33309</a></span></footer>
+
+<div id="lb" hidden><div class="lbi">
+  <button id="lbx" aria-label="close">×</button>
+  <div class="cmpbig" id="cmpbig"></div>
+  <p id="lbcap"></p>
+</div></div>
+
+<script>
+window.__b64 = function (s) {
+  const b = atob(s), u = new Uint8Array(b.length);
+  for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+  return u.buffer;
+};
+</script>
+<script src="vendor/three.min.js"></script>
+<script src="data/brain.js"></script>
+<script src="data/current.js"></script>
+<script src="data/gallery.js"></script>
+<script src="data/clipaxis.js"></script>
+<script src="data/clipspace.js"></script>
+<script src="data/vox.js"></script>
+<script src="app.js"></script>
+<script src="voxcube.js"></script>
+<script src="vox3d.js"></script>
+
+</body>
+</html>
