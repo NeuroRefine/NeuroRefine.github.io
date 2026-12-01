@@ -1,2 +1,0 @@
-# NeuroRefine.github.io
-NeuroRefine

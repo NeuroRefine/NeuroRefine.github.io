@@ -1,0 +1,8 @@
+{
+ "id": 460,
+ "prompt": "A person surfs on a wave in the ocean wearing a wetsuit.",
+ "gt_caption": "A person in a black wetsuit surfs on a wave in the ocean.",
+ "n_voxels": 39548,
+ "emb_dim": 768,
+ "sigma": 0.75
+}
